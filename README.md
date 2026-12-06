@@ -32,8 +32,8 @@ or just say "that answer was bad, make them compete". The skill loads itself.
 **Claude Code, by copying:**
 
 ```bash
-git clone https://github.com/IamElite/arena-skill.git
-cp -r arena-skill/skills/arena ~/.claude/skills/
+git clone https://github.com/IamElite/asr.git
+cp -r asr/skills/arena ~/.claude/skills/
 ```
 
 Then `/arena`. Project-local instead of global: copy the same folder into `.claude/skills/`.
@@ -41,11 +41,11 @@ Then `/arena`. Project-local instead of global: copy the same folder into `.clau
 **Claude Code, as a plugin:**
 
 ```
-/plugin marketplace add IamElite/arena-skill
-/plugin install arena@arena-skill
+/plugin marketplace add IamElite/asr
+/plugin install arena@asr
 ```
 
-Claude Code namespaces plugin skills, so installed as a plugin it shows up as `/arena-skill:arena`.
+Claude Code namespaces plugin skills, so installed as a plugin it shows up as `/asr:arena`.
 Copy the folder instead if you want plain `/arena`.
 
 ## Use it
@@ -201,12 +201,6 @@ skills/arena/strategies.json   15 reasoning modes, 12 workflows, 12 strategies. 
 skills/arena/rubric.md         the five criteria every judge scores on
 tests/test_bracket.py          the tests
 ```
-
-## Credit
-
-Idea and the original Claude Code skill: [Jake Schincariol](https://github.com/Jakeschincariol/arena-skill).
-This is an independent rebuild for wave-based harnesses: different scheduler, different card deck, no
-upstream code copied.
 
 ## License
 

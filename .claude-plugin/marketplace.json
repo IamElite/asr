@@ -1,9 +1,9 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "arena-skill",
+  "name": "asr",
   "description": "The Arena skill: same task, N strategy cards, a bracket, one answer left",
   "owner": {
-    "name": "Elite"
+    "name": "IamElite"
   },
   "plugins": [
     {

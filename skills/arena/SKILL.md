@@ -1,14 +1,6 @@
 ---
 name: arena
 description: "Use when an answer disappoints: agents duel, one wins."
-version: 1.0.0
-author: Elite
-license: MIT
-platforms: [linux, macos, windows]
-metadata:
-  hermes:
-    tags: [Multi-Agent, Tournament, Debate, Answer-Quality, Orchestration]
-    related_skills: [hermes-agent, codex, claude-code]
 ---
 
 # The Arena
