@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "about": "The strategy cards for /arena. Every competitor gets the same task and exactly one card: one reasoning mode, one workflow, one strategy. 15 x 12 x 12 = 2,160 distinct cards. bracket.py deals them from a seeded shuffle with no repeats, so no two competitors in a run share a card. Edit freely: add an entry and the dealer picks it up. Ids must stay unique within a list.",
+  "reasoning": [
+    {"id": "first-principles", "name": "First principles", "how": "Strip the task to the facts and requirements nobody can argue with. Rebuild the answer from those alone; keep a convention only if it earns its place again."},
+    {"id": "inversion", "name": "Inversion", "how": "Ask what would guarantee a bad answer, list it, then design against every item on that list."},
+    {"id": "analogy", "name": "Analogy", "how": "Name a solved problem with the same shape, borrow its structure, then check where the analogy breaks and patch that part yourself."},
+    {"id": "adversarial", "name": "Adversarial", "how": "Attack from the attacker's chair. Assume a hostile, careless or rushed user, find the input that humiliates the obvious answer, and design for it."},
+    {"id": "constraint-first", "name": "Constraint first", "how": "Find the binding limit (time, money, tokens, memory, law, physics) before designing anything. Build around the limit, never around the wish."},
+    {"id": "worked-example", "name": "Worked example", "how": "Solve one small concrete instance end to end first, then generalise the pattern that the instance exposed."},
+    {"id": "socratic", "name": "Socratic", "how": "Interrogate the request with questions until the real requirement surfaces, answer that, and say which assumption you replaced."},
+    {"id": "contrarian", "name": "Contrarian", "how": "Take the answer everyone would give, find the case where it is wrong, and build the answer that survives that case."},
+    {"id": "systems", "name": "Systems", "how": "Map the parts, the flows and the feedback loops. Fix the loop, not the symptom, and name what else moves when this part moves."},
+    {"id": "empirical", "name": "Empirical", "how": "Do not reason about what would happen: run it, measure it, quote the number. Reason only where a measurement is impossible, and say so."},
+    {"id": "steelman", "name": "Steelman", "how": "State the strongest version of the answer you disagree with, then beat it on its own terms. Whatever survives goes in the answer."},
+    {"id": "reduction", "name": "Reduction", "how": "Find the single decision the whole answer hangs on. Get that one right, then write the rest as consequences of it."},
+    {"id": "historical", "name": "Historical", "how": "Recall who already solved this shape of problem, what their fix cost them, and why the obvious patched version later broke."},
+    {"id": "user-simulation", "name": "User simulation", "how": "Walk through the answer as the actual user, step by step, at their skill level and their worst moment. Fix every place they would stall."},
+    {"id": "scale", "name": "Scale", "how": "Take the obvious answer and push it to 10x and 1000x the volume. Keep the parts that hold, replace the parts that fall over, and say where the cliff is."}
+  ],
+  "workflows": [
+    {"id": "draft-critique-rewrite", "name": "Draft, critique, rewrite", "how": "Write a complete first draft, critique it line by line as if a rival wrote it, then rewrite from scratch using the critique."},
+    {"id": "outline-first", "name": "Outline first", "how": "Skeleton first: every claim and every section in order, nothing written yet. Fill it in only once the skeleton holds."},
+    {"id": "test-first", "name": "Test first", "how": "Write the check that proves the answer works before writing the answer. Then satisfy it, and keep the check in the output."},
+    {"id": "research-synthesise", "name": "Research, then synthesise", "how": "Gather the facts and the competing approaches first, note the conflicts, then write one answer that resolves them."},
+    {"id": "three-drafts", "name": "Three drafts, pick one", "how": "Produce three genuinely different candidates (safe, sharp, weird), score them against the task, ship the winner and keep the runner-up as a note."},
+    {"id": "answer-then-verify", "name": "Answer, then verify", "how": "Answer fast, then switch to auditor: check every claim, every number, every command, and repair what fails."},
+    {"id": "explain-then-compress", "name": "Explain, then compress", "how": "Write the long version that would convince a beginner, then cut it to the shortest version that still convinces."},
+    {"id": "enumerate-choose", "name": "Enumerate, then choose", "how": "List every plausible option with its cost and failure mode, choose with a stated rule, then write only the chosen one."},
+    {"id": "decompose-assemble", "name": "Decompose, then assemble", "how": "Split the task into independent parts, solve each in isolation, then assemble and fix the seams."},
+    {"id": "harden", "name": "Smallest viable, then harden", "how": "Get the minimal thing that fully works, then harden it one failure at a time until the failure list is empty."},
+    {"id": "checklist", "name": "Spec checklist", "how": "Turn the task into a numbered checklist of requirements, answer against it, and tick each item in the output."},
+    {"id": "usage-first", "name": "Usage first", "how": "Write the usage or README for the answer before the answer exists. Then implement exactly what you promised there."}
+  ],
+  "strategies": [
+    {"id": "simplest", "name": "Simplest thing that works", "how": "Pick the least complicated answer that fully does the job. Every extra part has to justify itself."},
+    {"id": "rigour", "name": "Maximal rigour", "how": "No claim without a check, no step without its condition, no hand-wave anywhere. Depth is the point."},
+    {"id": "empathy-first", "name": "User empathy first", "how": "Optimise for the person who has to use this at 2am with no context. Their next action comes before your completeness."},
+    {"id": "edge-first", "name": "Edge cases first", "how": "Empty, one, many, huge, null, duplicate, concurrent, hostile. Handle those first, then the happy path writes itself."},
+    {"id": "speed", "name": "Speed", "how": "The fastest path to a correct, usable answer. Cut every step that does not change the outcome."},
+    {"id": "cheapest", "name": "Cheapest that holds", "how": "Minimise money, tokens, dependencies and moving parts while still meeting the spec exactly."},
+    {"id": "risk-first", "name": "Risk first", "how": "Name what can go wrong, what it would cost, and how it is contained. Undo beats prevention where undo is cheap."},
+    {"id": "evidence", "name": "Evidence first", "how": "Every load-bearing statement carries a source, a command or a measurement. Mark anything unverified as unverified."},
+    {"id": "composable", "name": "Composable", "how": "Deliver parts that stand alone and combine without glue. No hidden coupling, no shared mutable state."},
+    {"id": "compatible", "name": "Backward compatible", "how": "Assume old data, old callers and old configs. Change nothing that breaks them; add, deprecate, migrate."},
+    {"id": "measurable", "name": "Measurable", "how": "Define the number that says this worked, and the test that produces it. If it cannot be measured, say how you would know anyway."},
+    {"id": "teachable", "name": "Teachable", "how": "Write it so the reader can defend the answer without you: the decision, the alternative rejected, and why."}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "arena",
+  "description": "N sub-agents on the exact same task, each with a different strategy card, run through an attack, defend and judge bracket until one answer survives.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Elite"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hermes-agent",
+    "claude-code",
+    "subagents",
+    "multi-agent",
+    "tournament",
+    "arena",
+    "prompting"
+  ]
+}
