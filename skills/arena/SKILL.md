@@ -105,3 +105,7 @@ bracket.py        the tournament state machine, standard library only
 strategies.json   15 reasoning modes x 12 workflows x 12 strategies = 2,160 cards. Edit freely
 rubric.md         the five criteria every judge scores on
 ```
+
+The idea and the repo shape come from Jake Schincariol's arena-skill
+(https://github.com/Jakeschincariol/arena-skill, MIT). This engine, deck and tests are a rebuild for
+wave-based harnesses.

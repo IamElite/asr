@@ -204,6 +204,17 @@ skills/arena/rubric.md         the five criteria every judge scores on
 tests/test_bracket.py          the tests
 ```
 
+## Credit
+
+The idea, the shape of this repo and the install flow come from
+[Jake Schincariol's arena-skill](https://github.com/Jakeschincariol/arena-skill), which I used as the
+example while building this one. His repo is the original: same idea of N sub-agents on one task,
+same attack / defend / judge bracket, same skill folder layout, same MIT license.
+
+What is different here is the engine, not the idea: this one is rebuilt for wave-based harnesses
+(Hermes `delegate_task`, ~10 children at a time), with its own scheduler, its own card deck, its own
+rubric text and test suite. No upstream code is copied. If the original fits your setup, use his.
+
 ## License
 
 MIT. Take it, change it, ship it.
