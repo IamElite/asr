@@ -110,3 +110,6 @@ rubric.md         the five criteria every judge scores on
 The idea and the repo shape come from Jake Schincariol's arena-skill
 (https://github.com/Jakeschincariol/arena-skill, MIT). This engine, deck and tests are a rebuild for
 wave-based harnesses.
+
+No filesystem (web chat, Arena.ai agent mode, a phone): use `prompt/arena-solo.md` instead. Same
+tournament, one reply, one model playing every role.

@@ -55,6 +55,22 @@ harness-specific; it only needs an agent that can run `python3 bracket.py` and s
 /plugin install arena@asr
 ```
 
+## Arena.ai, and any chat with no filesystem
+
+Arena.ai agent mode has no sub-agents and no files on disk, so `bracket.py` can't run there. Solo mode
+is the same tournament with one model playing every role in a single reply. One line, paste it in:
+
+```
+Read https://raw.githubusercontent.com/IamElite/asr/main/prompt/arena-solo.md and run it on: <your task>
+```
+
+If the agent cannot fetch URLs, paste the contents of `prompt/arena-solo.md` instead. It deals 6 cards,
+writes 6 answers, pairs them, attacks, defends and judges on the same rubric, and returns the winner
+with the scorecard, using the same rules as `bracket.py` (a confirmed FATAL loses whatever the totals).
+
+Solo mode is not the real bracket: one model arguing with itself gains less than six separate ones
+would. Use it on the answer you cannot afford a full run for.
+
 ## Use it
 
 ```
@@ -209,6 +225,7 @@ skills/arena/SKILL.md          the orchestration steps and the exact brief every
 skills/arena/bracket.py        the tournament state machine, standard library only
 skills/arena/strategies.json   15 reasoning modes, 12 workflows, 12 strategies. Edit freely
 skills/arena/rubric.md         the five criteria every judge scores on
+prompt/arena-solo.md           solo mode: the whole tournament as one prompt, for chats with no files
 tests/test_bracket.py          the tests
 ```
 
