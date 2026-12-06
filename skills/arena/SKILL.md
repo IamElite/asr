@@ -33,7 +33,8 @@ Then, until `next` says done:
    `jobs` is the batch to spawn. **`prompt` is the whole brief** - task, card, the files to read,
    the exact file to write. Never retype the brief into a sub-agent goal; hand it the path.
 2. Spawn that batch in one `delegate_task` call (at most ~10 children per call; several calls per
-   stage are normal). One child per job:
+   stage are normal). One child per job. On Hermes that is `delegate_task`; on another harness use
+   whatever spawns a sub-agent, and hand it the same prompt path:
    - goal: `Read <prompt> and follow it exactly. It names the output file you must write. Do nothing else.`
    - context: the absolute prompt path, the absolute out path, the role, the card name.
      Keep context tiny: the brief carries everything, and child context overflows kill runs.

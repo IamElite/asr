@@ -18,37 +18,42 @@ back to you, and using it is your call.
 
 ## Install
 
-Built for Hermes Agent, works in Claude Code too. It needs a harness that can spawn sub-agents and
-write files, plus Python 3.8 or newer. Nothing to pip install.
+Any CLI agent that can spawn sub-agents and write files, plus Python 3.8 or newer. Nothing to pip
+install, no API key, no signup. It is not a Claude Code skill: the four files are plain text and
+standard-library Python, so the same folder works in every agent that reads `SKILL.md`.
 
-**Hermes Agent** - the skill is already registered as `arena`; ask for it by name:
-
-```
-skill_view(name='arena')
-```
-
-or just say "that answer was bad, make them compete". The skill loads itself.
-
-**Claude Code, by copying:**
+Your agent's global skills folder is the one that makes it available in every project on the machine.
+Copy the folder in once, at install time:
 
 ```bash
-git clone https://github.com/IamElite/asr.git
-cp -r asr/skills/arena ~/.claude/skills/
+git clone https://github.com/IamElite/asr.git /tmp/asr
+
+cp -r /tmp/asr/skills/arena ~/.agents/skills/            # Codex CLI, Gemini CLI
+cp -r /tmp/asr/skills/arena ~/.claude/skills/            # Claude Code
+cp -r /tmp/asr/skills/arena ~/.config/opencode/skills/   # OpenCode
+cp -r /tmp/asr/skills/arena ~/.gemini/skills/            # Gemini CLI
 ```
 
-At the Claude Code prompt just type `/arena`. The repo is called `asr`; the skill inside it is still
-`arena`, and that is the only name you type. Project-local instead of global: copy the same folder
-into `.claude/skills/`.
+| agent | global skills dir | ask for it with |
+| --- | --- | --- |
+| Hermes Agent | `<HERMES_HOME>/skills/` | `skill_view(name='arena')` |
+| Claude Code | `~/.claude/skills/` | `/arena` |
+| Codex CLI | `~/.agents/skills/` | `$arena` or "use the arena skill" |
+| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` | "use the arena skill" |
+| OpenCode | `~/.config/opencode/skills/` | "use the arena skill" |
 
-**Claude Code, as a plugin:**
+The repo is called `asr`; the skill inside it is `arena`, and `arena` is the only name you type.
+
+**Any other agent** (Cursor, Aider, Copilot CLI, Warp, your own script): clone it anywhere and point
+the agent at the folder, `read <path>/skills/arena/SKILL.md and follow it`. Nothing in the SKILL.md is
+harness-specific; it only needs an agent that can run `python3 bracket.py` and spawn sub-agents.
+
+**Claude Code, one-line plugin** (optional, Claude Code only, everything else above still applies):
 
 ```
 /plugin marketplace add IamElite/asr
 /plugin install arena@asr
 ```
-
-That is the marketplace name and the plugin name in one line, `arena@asr`. What you type afterwards
-is still `/arena`.
 
 ## Use it
 
@@ -179,8 +184,11 @@ scoring against a written rubric that is in this repo for you to read and change
 the strongest answer this tournament found, not a proof that it is right. That is why it shows you
 the attacks it survived.
 
-**All agents do not run at the same moment.** Hermes runs a bounded number of children at once
-(around 10), so the arena runs in waves of 10. The spawn is 1 wave, the 100-agent run is 60.
+**All agents do not run at the same moment.** Every harness runs a bounded number of sub-agents at
+once, and the number differs: Hermes about 10, Codex and Gemini fewer, OpenCode one task at a time
+unless you raise it. The arena runs in waves that size, so on a slow harness a big bracket is just
+slower: set `--wave` to whatever your harness allows. The spawn is 1 wave; the 100-agent run is 60
+waves of 10.
 
 **Sub-agents cannot see your chat.** The skill writes a standalone task file, and that file is all
 the competitors ever know. If a requirement never made it into the file, all of them miss it. It is
