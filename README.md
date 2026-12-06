@@ -36,7 +36,9 @@ git clone https://github.com/IamElite/asr.git
 cp -r asr/skills/arena ~/.claude/skills/
 ```
 
-Then `/arena`. Project-local instead of global: copy the same folder into `.claude/skills/`.
+At the Claude Code prompt just type `/arena`. The repo is called `asr`; the skill inside it is still
+`arena`, and that is the only name you type. Project-local instead of global: copy the same folder
+into `.claude/skills/`.
 
 **Claude Code, as a plugin:**
 
@@ -45,8 +47,8 @@ Then `/arena`. Project-local instead of global: copy the same folder into `.clau
 /plugin install arena@asr
 ```
 
-Claude Code namespaces plugin skills, so installed as a plugin it shows up as `/asr:arena`.
-Copy the folder instead if you want plain `/arena`.
+That is the marketplace name and the plugin name in one line, `arena@asr`. What you type afterwards
+is still `/arena`.
 
 ## Use it
 
