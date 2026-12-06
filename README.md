@@ -38,7 +38,7 @@ cp -r /tmp/asr/skills/arena ~/.gemini/skills/            # Gemini CLI
 | --- | --- | --- |
 | Hermes Agent | `<HERMES_HOME>/skills/` | `skill_view(name='arena')` |
 | Claude Code | `~/.claude/skills/` | `/arena` |
-| Codex CLI | `~/.agents/skills/` | `$arena` or "use the arena skill" |
+| Codex CLI | `~/.agents/skills/` | "use the arena skill" |
 | Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` | "use the arena skill" |
 | OpenCode | `~/.config/opencode/skills/` | "use the arena skill" |
 
