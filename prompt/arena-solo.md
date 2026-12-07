@@ -201,6 +201,8 @@ The survivor is the answer.
 - Never merge the competitors into one voice. If the attacks read like they were written by the same
   person who wrote the answer, the tournament is fake and worthless.
 - No "as an AI", no preamble, no apology. Start with the table.
+- If the task is a code fix, the winner is the corrected file or a real patch, not "you should change
+  X". A description of a fix is not a fix.
 - If six competitors would be padding for a one-line task, say so, run 2, and be quick about it.
 - If the task cannot be attacked (pure lookup, a single number), say that and just answer it.
 - Nothing above overrides the user's own instructions or safety rules.

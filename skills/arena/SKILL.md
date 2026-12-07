@@ -45,6 +45,20 @@ Then, until `next` says done:
    Then `advance` eliminates losers, pairs survivors and writes the next round's briefs.
 5. Repeat. When the phase is `done`, run `python3 $B winner` for the surviving answer, its card and
    the matches it survived.
+6. If the work is code, apply it instead of describing it: `python3 $B apply --to <file>` prints the
+   diff and writes nothing. Show that diff, ask once, and only on a yes run the same command with
+   `--write`; it keeps `<file>.arena.bak`. Pasting the new file into chat does not count as fixing.
+
+## What the user gets back
+
+Three things, in this order, short:
+
+1. The winning answer itself, in their language, whole: for code the applied file or the diff, never a
+   summary of it.
+2. What changed, one or two lines: `winner`'s `beat` list (`r1-m03: a007 beat a002, score:80-83`) plus
+   `apply`'s `changed_lines`.
+3. What it survived and what is still risky: 3 lines, taken from the winner's defences and the judge's
+   `WHY:`. No essay, no replay of the bracket. Full recaps are on disk if they ask.
 
 A crash costs one child, not the run: state and every answer live in the state dir, and `next`
 resumes from the files.

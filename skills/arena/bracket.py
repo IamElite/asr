@@ -18,8 +18,10 @@ Commands mirror the upstream skill:
   advance                                    eliminate the losers, pair the survivors
   status                                     alive and eliminated, per round
   winner                                     the survivor, its card, the rounds it took
+  apply     --to FILE [--write]              diff the winner against FILE; write only with --write
 """
 import argparse
+import difflib
 import json
 import math
 import random
@@ -449,6 +451,35 @@ def cmd_winner(args):
     print(Path(w["path"]).read_text(encoding="utf-8", errors="replace"))
 
 
+def cmd_apply(args):
+    """Put the champion on disk: diff first, write only with --write, keep a .bak."""
+    root = Path(args.dir).resolve()
+    st = load(root)
+    if st["phase"] != "done":
+        die("no winner to apply", phase=st["phase"], hint="python3 bracket.py next")
+    w = st["alive"][0]
+    src, target = Path(w["path"]), Path(args.to).resolve()
+    new = src.read_text(encoding="utf-8")
+    old = target.read_text(encoding="utf-8") if target.exists() else ""
+    diff = list(difflib.unified_diff(old.splitlines(), new.splitlines(),
+                                     fromfile=str(target) if old else "/dev/null", tofile="arena winner",
+                                     lineterm=""))
+    changed = sum(1 for line in diff if line[:1] in "+-" and line[:3] not in ("+++", "---"))
+    out = {"winner": w["id"], "card": w["label"], "from": str(src), "to": str(target),
+           "target_exists": target.exists(), "changed_lines": changed,
+           "identical": target.exists() and old == new, "written": False,
+           "diff": diff[:args.lines]}
+    if args.write:
+        if target.exists():
+            bak = target.with_name(target.name + ".arena.bak")
+            bak.write_text(old, encoding="utf-8")
+            out["backup"] = str(bak)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(new, encoding="utf-8")
+        out["written"] = True
+    print(json.dumps(out, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(prog="bracket.py", description="arena tournament state machine")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -480,6 +511,11 @@ def main():
     p = sub.add_parser("advance"); p.add_argument("--dir", default=".arena"); p.set_defaults(f=cmd_advance)
     p = sub.add_parser("status"); p.add_argument("--dir", default=".arena"); p.set_defaults(f=cmd_status)
     p = sub.add_parser("winner"); p.add_argument("--dir", default=".arena"); p.set_defaults(f=cmd_winner)
+
+    p = sub.add_parser("apply"); p.add_argument("--to", required=True, help="the file the winner should replace")
+    p.add_argument("--write", action="store_true", help="actually write it; without this it only shows the diff")
+    p.add_argument("--lines", type=int, default=60); p.add_argument("--dir", default=".arena")
+    p.set_defaults(f=cmd_apply)
 
     a = ap.parse_args()
     if a.cmd == "init":

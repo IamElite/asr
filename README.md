@@ -160,6 +160,13 @@ Measured on `auto/best-fast`, one child takes 20 to 210 seconds: 8 agents is rou
 16 is one to one and a half hours, and 100 is a day of wall clock. That is the real limit here, not
 the token bill.
 
+## Getting it into your code
+
+`winner` gives you the answer; `apply` puts it on disk. Without `--write` it only prints the diff and
+`changed_lines`, so nothing is touched until you say yes, and with `--write` the old file stays next to
+it as `<file>.arena.bak`. The skill never edits your repo behind your back and never claims a fix it
+did not write.
+
 ## The prompt templates
 
 `bracket.py` fills in the `{{placeholders}}` and writes one brief per job, so what the sub-agents read
@@ -187,6 +194,7 @@ python3 bracket.py record r1-m07 a042 --reason "..."     # or record one by hand
 python3 bracket.py advance                  # eliminate the losers, pair the survivors
 python3 bracket.py status                   # alive and eliminated, per round
 python3 bracket.py winner                   # the survivor, the attacks it survived, the rounds
+python3 bracket.py apply --to app.py      # diff the winner against your file; add --write to replace it (keeps .arena.bak)
 ```
 
 The tests run a full 100-agent tournament through that command line with stand-in sub-agents and
