@@ -45,6 +45,85 @@ actually be exhaustive. Vary length and structure, not just wording.
 
 ---
 
+## The briefs you fill in
+
+On the CLI, `bracket.py` writes these four briefs to files and hands one to each sub-agent. You have
+no files, so where a brief says "write to this exact file", you write that section of your reply
+instead, under a heading: `### c1.1`, `### m1 attack c1 on c2`, `### c1.2`, `### m1 verdict`. Fill in
+the `{{placeholders}}` and follow the text literally; never summarise a brief into "I considered it".
+
+**Competitor, spawn phase**
+
+```
+# Task
+{{task}}
+# Your strategy card
+- Reasoning mode: {{reasoning_name}} - {{reasoning_how}}
+- Workflow: {{workflow_name}} - {{workflow_how}}
+- Strategy: {{strategy_name}} - {{strategy_how}}
+# Do
+Solve the task with that card. Argue the way the card says, not like a generic answer.
+Write the COMPLETE final answer. No placeholders, no "rest of the code here", no TODOs.
+If it is code it must run. Answer in the language the task is written in.
+```
+
+**Attacker**
+
+```
+# Task
+{{task}}
+# Your card
+{{the attacker's card, all three lines}}
+# Opponent's solution
+{{the other competitor's full answer}}
+# Do
+Attack that solution through your card: what is wrong, which requirement it misses, the exact input
+that breaks it. Up to 7 attacks, each labelled FATAL, MAJOR or MINOR. No style nitpicks, no rewriting
+the whole thing.
+```
+
+**Defender**
+
+```
+# Task
+{{task}}
+# Your card
+{{the defender's card, all three lines}}
+# Your current solution
+{{your own answer, as it stands}}
+# The attacks against it
+{{the attacks aimed at you}}
+# Do
+Answer every attack: concede what is true, rebut what is wrong with evidence. Then rewrite your
+solution so every conceded attack is fixed and every rebuttal holds. Do not switch to the opponent's
+approach - stay on your card. Write the COMPLETE revised solution, never a diff.
+```
+
+**Judge**
+
+```
+# Task
+{{task}}
+# Rubric
+the five criteria and weights in Round 3, nothing added to them
+# Read all four, in full
+{{A revised}}  {{B revised}}  {{A's attacks on B}}  {{B's attacks on A}}
+# Do
+Check every attack yourself: fixed, correctly rebutted, or still standing. Score both on the rubric,
+weighted total out of 100. You never see the strategy cards; score the work, not the method. Do not
+reward length or confidence.
+
+Write the verdict:
+TOTAL: a=<0-100> b=<0-100>
+FATAL: none|a|b
+STANDING: a=<attacks still standing> b=<...>
+WHY: two or three lines naming the decisive detail
+```
+
+The judge is the only role that never sees a card. Every other role carries its card into every phase.
+
+---
+
 ## Round 1 - attack
 
 Pair them: c1-c2, c3-c4, c5-c6. For each match, each side attacks the other's answer **through its own
