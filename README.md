@@ -166,7 +166,14 @@ the token bill.
 is fixed text, not something retyped per run. The four templates are shown verbatim, spawn / attacker
 / defender / judge, in
 [`skills/arena/SKILL.md`](skills/arena/SKILL.md#the-prompt-templates). Never edit a brief for a single
-agent: that competitor would then be judged on a different task than the rest.
+agent: never edit a brief for a single agent: that competitor would then be judged on a different task
+than the rest.
+
+Language is pinned in the briefs, not left to the model: `init` reads the script of the task (Devanagari
+-> Hindi, and so on), stores it in the state file and every brief demands it, attacks, defences and
+`WHY:` included. `--lang "..."` overrides a wrong guess. Only `TOTAL:`, `FATAL:`, `STANDING:` and
+`WHY:` stay English, because `bracket.py` parses them. The winner is never translated afterwards — a
+Hindi task comes back in Hindi.
 
 ## The tool
 

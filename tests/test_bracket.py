@@ -211,6 +211,37 @@ class ArenaTest(unittest.TestCase):
         self.assertIn("100 -> 50 -> 25 -> 13 -> 7 -> 4 -> 2 -> 1", r.stdout)
         self.assertEqual(call("init", "--agents", 16, "--seed", 1, "--task", "t", "--dir", self.dir)["calls"], 91)
 
+    # --- the language of the run -----------------------------------------
+
+    def briefs(self):
+        """Every brief the tournament writes: spawn, both attackers, both defenders, the judge."""
+        jobs = call("next", "--dir", self.dir)["jobs"]
+        for job in jobs:
+            fake_agent(job)
+        jobs = call("next", "--dir", self.dir)["jobs"]
+        self.assertTrue(jobs)
+        return [Path(j).read_text(encoding="utf-8") for j in (x["prompt"] for x in jobs)]
+
+    def test_a_devanagari_task_pins_the_briefs_to_that_language(self):
+        call("init", "--agents", 2, "--seed", 5, "--task", "इस चैनल का नाम सुझाओ", "--dir", self.dir)
+        self.assertEqual(self.state()["lang"], "Hindi, Devanagari script")
+        spawn = Path(call("next", "--dir", self.dir)["jobs"][0]["prompt"]).read_text(encoding="utf-8")
+        self.assertIn("Every word of your output goes in Hindi, Devanagari script", spawn)
+        for text in self.briefs():
+            self.assertIn("Hindi, Devanagari script", text, "attack and defend must not drift to English")
+
+    def test_an_ascii_task_keeps_hinglish_hinglish(self):
+        call("init", "--agents", 2, "--seed", 5, "--task", "bhai is channel ka naam batao", "--dir", self.dir)
+        self.assertIsNone(self.state()["lang"])
+        for text in self.briefs():
+            self.assertIn("Hinglish stays Hinglish", text)
+
+    def test_lang_flag_overrides_the_detection(self):
+        out = call("init", "--agents", 2, "--seed", 5, "--task", "नाम सुझाओ", "--lang", "Marathi, Devanagari script", "--dir", self.dir)
+        self.assertEqual(out["lang"], "Marathi, Devanagari script")
+        spawn = Path(call("next", "--dir", self.dir)["jobs"][0]["prompt"]).read_text(encoding="utf-8")
+        self.assertIn("Marathi, Devanagari script", spawn)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

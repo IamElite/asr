@@ -66,6 +66,47 @@ def card_brief(card):
     )
 
 
+SCRIPTS = (
+    ((0x0900, 0x097F), "Hindi, Devanagari script"),
+    ((0x0980, 0x09FF), "Bengali, Bengali script"),
+    ((0x0A00, 0x0A7F), "Punjabi, Gurmukhi script"),
+    ((0x0A80, 0x0AFF), "Gujarati, Gujarati script"),
+    ((0x0B80, 0x0BFF), "Tamil, Tamil script"),
+    ((0x0C00, 0x0C7F), "Telugu, Telugu script"),
+    ((0x0C80, 0x0CFF), "Kannada, Kannada script"),
+    ((0x0D00, 0x0D7F), "Malayalam, Malayalam script"),
+    ((0x0E00, 0x0E7F), "Thai, Thai script"),
+    ((0x0370, 0x03FF), "Greek, Greek script"),
+    ((0x0400, 0x04FF), "Russian or another Cyrillic language, Cyrillic script"),
+    ((0x0590, 0x05FF), "Hebrew, Hebrew script"),
+    ((0x0600, 0x06FF), "Arabic or Urdu, Arabic script"),
+    ((0x3040, 0x30FF), "Japanese, kana"),
+    ((0x4E00, 0x9FFF), "Chinese, Han characters"),
+    ((0xAC00, 0xD7AF), "Korean, Hangul"),
+)
+
+
+def task_lang(task, override=None):
+    """The language the briefs must demand. --lang wins; else the script of the task; else None."""
+    if override and override.lower() != "auto":
+        return override
+    for (lo, hi), name in SCRIPTS:
+        if any(lo <= ord(ch) <= hi for ch in task):
+            return name
+    return None
+
+
+def lang_line(st):
+    lang = st.get("lang")
+    if lang:
+        body = (f"Every word of your output goes in {lang} - the language the task is written in. "
+                f"Not English, not a translation, not a summary in English.")
+    else:
+        body = ("Every word of your output goes in the language and script the task is written in, exactly "
+                "as it was written there. Hinglish stays Hinglish; do not translate it to English.")
+    return f"# Language\n{body} Only the literal tokens TOTAL:, FATAL:, STANDING:, WHY: stay in English.\n\n"
+
+
 def load(root):
     f = Path(root) / "state.json"
     if not f.exists():
@@ -150,12 +191,14 @@ def cmd_init(args):
         alive.append({"id": aid, "card": card, "label": card_label(card),
                       "path": str(out), "won": []})
     st = {"task": task, "seed": args.seed, "wave": args.wave, "agents": args.agents,
+          "lang": task_lang(task, getattr(args, "lang", None)),
           "round": 1, "phase": "spawn", "root": str(root), "alive": alive,
           "matches": [], "bye": None, "history": [], "eliminated": []}
     save(root, st)
     write_prompts(root, st)
     rows = calls_for(args.agents)
     print(json.dumps({"root": str(root), "agents": args.agents, "seed": args.seed,
+                      "lang": st["lang"] or "the language of the task",
                       "rounds": len(rows) - 1, "calls": sum(r["calls"] for r in rows),
                       "waves_of": args.wave,
                       "first": [{"id": a["id"], "card": a["label"]} for a in alive[:5]],
@@ -247,18 +290,17 @@ def write_prompts(root, st):
     pdir.mkdir(parents=True, exist_ok=True)
     for a in st["alive"]:
         (pdir / f"{a['id']}.md").write_text(
-            f"# Task\n\n{task}\n\n# Your strategy card\n{card_brief(a['card'])}\n"
+            f"# Task\n\n{task}\n\n# Your strategy card\n{card_brief(a['card'])}\n{lang_line(st)}"
             f"# Do\nSolve the task with that card. Argue the way the card says, not like a generic answer.\n\n"
             f"Write the COMPLETE final answer to this exact file: {a['path']}\n"
             f"No placeholders, no \"rest of the code here\", no TODOs. If it is code it must run.\n"
-            f"Answer in the language the task is written in.\n\n"
             f"Then reply with exactly one line: WROTE {a['path']}\n", encoding="utf-8")
     for m in st["matches"]:
         d = Path(m["dir"])
         a_card, b_card = m["a_card"], m["b_card"]
         (d / "attack.a.prompt.md").write_text(
             f"# Task\n\n{task}\n\n# Your card\n{card_brief(a_card)}\n"
-            f"# Opponent's solution\nRead this file in full: {m['b_path']}\n"
+            f"# Opponent's solution\nRead this file in full: {m['b_path']}\n{lang_line(st)}"
             f"# Do\nAttack that solution through your card: what is wrong, which requirement it misses, "
             f"the exact input that breaks it. Up to 7 attacks, each labelled FATAL, MAJOR or MINOR. "
             f"No style nitpicks, no rewriting the whole thing.\n\n"
@@ -266,7 +308,7 @@ def write_prompts(root, st):
             f"Then reply with exactly one line: WROTE {d / 'a.attack.md'}\n", encoding="utf-8")
         (d / "attack.b.prompt.md").write_text(
             f"# Task\n\n{task}\n\n# Your card\n{card_brief(b_card)}\n"
-            f"# Opponent's solution\nRead this file in full: {m['a_path']}\n"
+            f"# Opponent's solution\nRead this file in full: {m['a_path']}\n{lang_line(st)}"
             f"# Do\nAttack that solution through your card: what is wrong, which requirement it misses, "
             f"the exact input that breaks it. Up to 7 attacks, each labelled FATAL, MAJOR or MINOR. "
             f"No style nitpicks, no rewriting the whole thing.\n\n"
@@ -277,7 +319,7 @@ def write_prompts(root, st):
             (d / f"defend.{side}.prompt.md").write_text(
                 f"# Task\n\n{task}\n\n# Your card\n{card_brief(card)}\n"
                 f"# Your current solution\nRead: {own}\n"
-                f"# The attacks against it\nRead: {d / attacks}\n"
+                f"# The attacks against it\nRead: {d / attacks}\n{lang_line(st)}"
                 f"# Do\nAnswer every attack: concede what is true, rebut what is wrong with evidence. "
                 f"Then rewrite your solution so every conceded attack is fixed and every rebuttal holds. "
                 f"Do not switch to the opponent's approach - stay on your card.\n\n"
@@ -287,7 +329,7 @@ def write_prompts(root, st):
             f"# Task\n\n{task}\n\n# Rubric\n{rubric}\n"
             f"# Read all four, in full\n"
             f"- A revised: {d / 'a.md'}\n- B revised: {d / 'b.md'}\n"
-            f"- A's attacks on B: {d / 'a.attack.md'}\n- B's attacks on A: {d / 'b.attack.md'}\n"
+            f"- A's attacks on B: {d / 'a.attack.md'}\n- B's attacks on A: {d / 'b.attack.md'}\n{lang_line(st)}"
             f"# Do\nCheck every attack yourself: fixed, correctly rebutted, or still standing. Score both "
             f"on the rubric, weighted total out of 100. You never see the strategy cards; score the work, "
             f"not the method. Do not reward length or confidence.\n\n"
@@ -426,6 +468,7 @@ def cmd_status(args):
     root = Path(args.dir).resolve()
     st = load(root)
     print(json.dumps({"phase": st["phase"], "round": st["round"], "agents": st["agents"],
+                      "lang": st.get("lang") or "the language of the task",
                       "alive": [{"id": a["id"], "card": a["label"]} for a in st["alive"]],
                       "eliminated": st["eliminated"],
                       "bye": st["bye"],
@@ -459,6 +502,7 @@ def main():
     p.add_argument("--seed", type=int, default=None); p.add_argument("--task")
     p.add_argument("--task-file"); p.add_argument("--dir", default=".arena")
     p.add_argument("--wave", type=int, default=10); p.add_argument("--force", action="store_true")
+    p.add_argument("--lang", default="auto", help="language every brief demands; default: detect from the task")
     p.set_defaults(f=cmd_init)
 
     p = sub.add_parser("next"); p.add_argument("--dir", default=".arena")

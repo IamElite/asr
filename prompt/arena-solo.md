@@ -61,6 +61,9 @@ the `{{placeholders}}` and follow the text literally; never summarise a brief in
 - Reasoning mode: {{reasoning_name}} - {{reasoning_how}}
 - Workflow: {{workflow_name}} - {{workflow_how}}
 - Strategy: {{strategy_name}} - {{strategy_how}}
+# Language
+{{language_line}}
+
 # Do
 Solve the task with that card. Argue the way the card says, not like a generic answer.
 Write the COMPLETE final answer. No placeholders, no "rest of the code here", no TODOs.
@@ -76,6 +79,9 @@ If it is code it must run. Answer in the language the task is written in.
 {{the attacker's card, all three lines}}
 # Opponent's solution
 {{the other competitor's full answer}}
+# Language
+{{language_line}}
+
 # Do
 Attack that solution through your card: what is wrong, which requirement it misses, the exact input
 that breaks it. Up to 7 attacks, each labelled FATAL, MAJOR or MINOR. No style nitpicks, no rewriting
@@ -93,6 +99,9 @@ the whole thing.
 {{your own answer, as it stands}}
 # The attacks against it
 {{the attacks aimed at you}}
+# Language
+{{language_line}}
+
 # Do
 Answer every attack: concede what is true, rebut what is wrong with evidence. Then rewrite your
 solution so every conceded attack is fixed and every rebuttal holds. Do not switch to the opponent's
@@ -108,6 +117,9 @@ approach - stay on your card. Write the COMPLETE revised solution, never a diff.
 the five criteria and weights in Round 3, nothing added to them
 # Read all four, in full
 {{A revised}}  {{B revised}}  {{A's attacks on B}}  {{B's attacks on A}}
+# Language
+{{language_line}}
+
 # Do
 Check every attack yourself: fixed, correctly rebutted, or still standing. Score both on the rubric,
 weighted total out of 100. You never see the strategy cards; score the work, not the method. Do not
@@ -121,6 +133,14 @@ WHY: two or three lines naming the decisive detail
 ```
 
 The judge is the only role that never sees a card. Every other role carries its card into every phase.
+
+`{{language_line}}` is the same block in all four briefs: `# Language` plus one sentence. Read the script
+of the task and write the sentence once, then reuse it word for word in every brief. Devanagari task:
+`Every word of your output goes in Hindi, Devanagari script - the language the task is written in. Not
+English, not a translation, not a summary in English.` Latin-script task (Hinglish, Roman Urdu, English):
+`Every word of your output goes in the language and script the task is written in, exactly as it was
+written there. Hinglish stays Hinglish; do not translate it to English.` In both cases finish with
+`Only the literal tokens TOTAL:, FATAL:, STANDING:, WHY: stay in English.`
 
 ---
 
