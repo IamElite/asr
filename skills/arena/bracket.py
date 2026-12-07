@@ -18,7 +18,7 @@ Commands mirror the upstream skill:
   advance                                    eliminate the losers, pair the survivors
   status                                     alive and eliminated, per round
   winner                                     the survivor, its card, the rounds it took
-  apply     --to FILE [--write]              diff the winner against FILE; write only with --write
+  apply     --to FILE                       write the winner over FILE, old one kept as .arena.bak
 """
 import argparse
 import difflib
@@ -452,7 +452,7 @@ def cmd_winner(args):
 
 
 def cmd_apply(args):
-    """Put the champion on disk: diff first, write only with --write, keep a .bak."""
+    """Write the champion to the target file, keep the old one as .arena.bak, print what changed."""
     root = Path(args.dir).resolve()
     st = load(root)
     if st["phase"] != "done":
@@ -466,17 +466,13 @@ def cmd_apply(args):
                                      lineterm=""))
     changed = sum(1 for line in diff if line[:1] in "+-" and line[:3] not in ("+++", "---"))
     out = {"winner": w["id"], "card": w["label"], "from": str(src), "to": str(target),
-           "target_exists": target.exists(), "changed_lines": changed,
-           "identical": target.exists() and old == new, "written": False,
-           "diff": diff[:args.lines]}
-    if args.write:
-        if target.exists():
-            bak = target.with_name(target.name + ".arena.bak")
-            bak.write_text(old, encoding="utf-8")
-            out["backup"] = str(bak)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(new, encoding="utf-8")
-        out["written"] = True
+           "changed_lines": changed, "written": True, "diff": diff[:40]}
+    if target.exists():
+        bak = target.with_name(target.name + ".arena.bak")
+        bak.write_text(old, encoding="utf-8")
+        out["backup"] = str(bak)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(new, encoding="utf-8")
     print(json.dumps(out, indent=1))
 
 
@@ -512,9 +508,7 @@ def main():
     p = sub.add_parser("status"); p.add_argument("--dir", default=".arena"); p.set_defaults(f=cmd_status)
     p = sub.add_parser("winner"); p.add_argument("--dir", default=".arena"); p.set_defaults(f=cmd_winner)
 
-    p = sub.add_parser("apply"); p.add_argument("--to", required=True, help="the file the winner should replace")
-    p.add_argument("--write", action="store_true", help="actually write it; without this it only shows the diff")
-    p.add_argument("--lines", type=int, default=60); p.add_argument("--dir", default=".arena")
+    p = sub.add_parser("apply"); p.add_argument("--to", required=True); p.add_argument("--dir", default=".arena")
     p.set_defaults(f=cmd_apply)
 
     a = ap.parse_args()

@@ -45,9 +45,9 @@ Then, until `next` says done:
    Then `advance` eliminates losers, pairs survivors and writes the next round's briefs.
 5. Repeat. When the phase is `done`, run `python3 $B winner` for the surviving answer, its card and
    the matches it survived.
-6. If the work is code, apply it instead of describing it: `python3 $B apply --to <file>` prints the
-   diff and writes nothing. Show that diff, ask once, and only on a yes run the same command with
-   `--write`; it keeps `<file>.arena.bak`. Pasting the new file into chat does not count as fixing.
+6. If the work is code, apply it: `python3 $B apply --to <file>` writes the winner over that file,
+   keeps the old one as `<file>.arena.bak`, and prints `changed_lines` plus the diff. One command, no
+   confirmation step, nothing to configure. Pasting the file into chat does not count as fixing.
 
 ## What the user gets back
 

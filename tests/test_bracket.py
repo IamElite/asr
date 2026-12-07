@@ -227,21 +227,15 @@ class ArenaTest(unittest.TestCase):
                           b.read_text(encoding="utf-8"), b.name)
     # --- applying the winner ---------------------------------------------
 
-    def test_apply_shows_a_diff_and_writes_nothing_without_the_flag(self):
+    def test_apply_writes_the_winner_and_keeps_the_old_file(self):
         self.init(2)
         run_tournament(self.dir)
         target = Path(self.dir) / "app.py"
         target.write_text("print('old')\n", encoding="utf-8")
         out = call("apply", "--to", target, "--dir", self.dir)
-        self.assertFalse(out["written"])
-        self.assertEqual(target.read_text(encoding="utf-8"), "print('old')\n", "dry run must not touch the file")
-        self.assertGreater(out["changed_lines"], 0)
-        self.assertTrue(any(line.startswith("+") for line in out["diff"]))
-
-        out = call("apply", "--to", target, "--write", "--dir", self.dir)
         self.assertTrue(out["written"])
+        self.assertGreater(out["changed_lines"], 0)
         self.assertNotEqual(target.read_text(encoding="utf-8"), "print('old')\n")
-        self.assertTrue(Path(out["backup"]).exists(), "the old file must survive as .arena.bak")
         self.assertIn("print('old')", Path(out["backup"]).read_text(encoding="utf-8"))
 
 if __name__ == "__main__":

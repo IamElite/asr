@@ -162,10 +162,9 @@ the token bill.
 
 ## Getting it into your code
 
-`winner` gives you the answer; `apply` puts it on disk. Without `--write` it only prints the diff and
-`changed_lines`, so nothing is touched until you say yes, and with `--write` the old file stays next to
-it as `<file>.arena.bak`. The skill never edits your repo behind your back and never claims a fix it
-did not write.
+`winner` gives you the answer; `apply --to <file>` puts it on disk: one command, the old file kept next
+to it as `<file>.arena.bak`, and `changed_lines` plus the diff printed back. No second confirmation
+step and no extra flags.
 
 ## The prompt templates
 
@@ -194,7 +193,7 @@ python3 bracket.py record r1-m07 a042 --reason "..."     # or record one by hand
 python3 bracket.py advance                  # eliminate the losers, pair the survivors
 python3 bracket.py status                   # alive and eliminated, per round
 python3 bracket.py winner                   # the survivor, the attacks it survived, the rounds
-python3 bracket.py apply --to app.py      # diff the winner against your file; add --write to replace it (keeps .arena.bak)
+python3 bracket.py apply --to app.py      # write the winner over app.py, old one kept as app.py.arena.bak
 ```
 
 The tests run a full 100-agent tournament through that command line with stand-in sub-agents and
