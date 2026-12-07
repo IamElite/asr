@@ -70,6 +70,125 @@ One fatal side loses regardless of totals. Otherwise the higher weighted total w
 fewer attacks still standing, then higher correctness. `bracket.py record <match> <agent>` overrides
 one match by hand when a judge gets it wrong, and the reason is kept in the state file.
 
+## The prompt templates
+
+`bracket.py` fills these in (the `{{placeholders}}`) and writes one brief per job, so what you see here
+is exactly what every sub-agent is told. Never edit a brief for one agent: that competitor would then
+be judged on a different task than the rest.
+
+### Competitor, spawn phase
+
+```
+# Task
+
+{{task}}
+
+# Your strategy card
+- Reasoning mode: {{reasoning_name}} - {{reasoning_how}}
+- Workflow: {{workflow_name}} - {{workflow_how}}
+- Strategy: {{strategy_name}} - {{strategy_how}}
+
+# Do
+Solve the task with that card. Argue the way the card says, not like a generic answer.
+
+Write the COMPLETE final answer to this exact file: {{out}}
+No placeholders, no "rest of the code here", no TODOs. If it is code it must run.
+Answer in the language the task is written in.
+
+Then reply with exactly one line: WROTE {{out}}
+```
+
+### Attacker
+
+```
+# Task
+
+{{task}}
+
+# Your card
+- Reasoning mode: {{reasoning_name}} - {{reasoning_how}}
+- Workflow: {{workflow_name}} - {{workflow_how}}
+- Strategy: {{strategy_name}} - {{strategy_how}}
+
+# Opponent's solution
+Read this file in full: {{opponent_path}}
+
+# Do
+Attack that solution through your card: what is wrong, which requirement it misses, the exact input
+that breaks it. Up to 7 attacks, each labelled FATAL, MAJOR or MINOR. No style nitpicks, no rewriting
+the whole thing.
+
+Write the attack list to this exact file: {{attack_out}}
+
+Then reply with exactly one line: WROTE {{attack_out}}
+```
+
+### Defender
+
+```
+# Task
+
+{{task}}
+
+# Your card
+- Reasoning mode: {{reasoning_name}} - {{reasoning_how}}
+- Workflow: {{workflow_name}} - {{workflow_how}}
+- Strategy: {{strategy_name}} - {{strategy_how}}
+
+# Your current solution
+Read: {{own_path}}
+
+# The attacks against it
+Read: {{attacks_against_path}}
+
+# Do
+Answer every attack: concede what is true, rebut what is wrong with evidence. Then rewrite your
+solution so every conceded attack is fixed and every rebuttal holds. Do not switch to the opponent's
+approach - stay on your card.
+
+Write the COMPLETE revised solution (the whole thing, never a diff) to: {{revised_out}}
+
+Then reply with exactly one line: WROTE {{revised_out}}
+```
+
+### Judge
+
+````
+# Task
+
+{{task}}
+
+# Rubric
+{{rubric.md, verbatim}}
+
+# Read all four, in full
+- A revised: {{a.md}}
+- B revised: {{b.md}}
+- A's attacks on B: {{a.attack.md}}
+- B's attacks on A: {{b.attack.md}}
+
+# Do
+Check every attack yourself: fixed, correctly rebutted, or still standing. Score both on the rubric,
+weighted total out of 100. You never see the strategy cards; score the work, not the method. Do not
+reward length or confidence.
+
+Write to this exact file: {{verdict.md}}
+```
+TOTAL: a=<0-100> b=<0-100>
+FATAL: none|a|b
+STANDING: a=<attacks still standing> b=<...>
+WHY: two or three lines naming the decisive detail
+```
+
+Then reply with exactly one line: VERDICT written
+````
+
+`bracket.py` also accepts an optional `WINNER: a|b` line, used only when no usable total, fatal or
+standing line is present.
+
+The judge is the only role that never sees a card: it scores the work, not the method. Every other
+role carries its card into every phase, which is what stops six answers from turning into one voice.
+
 ## Cost
 
 calls = N + 5 x (number of matches). A match is attack A, attack B, defend A, defend B, judge.

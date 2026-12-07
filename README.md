@@ -160,6 +160,14 @@ Measured on `auto/best-fast`, one child takes 20 to 210 seconds: 8 agents is rou
 16 is one to one and a half hours, and 100 is a day of wall clock. That is the real limit here, not
 the token bill.
 
+## The prompt templates
+
+`bracket.py` fills in the `{{placeholders}}` and writes one brief per job, so what the sub-agents read
+is fixed text, not something retyped per run. The four templates are shown verbatim, spawn / attacker
+/ defender / judge, in
+[`skills/arena/SKILL.md`](skills/arena/SKILL.md#the-prompt-templates). Never edit a brief for a single
+agent: that competitor would then be judged on a different task than the rest.
+
 ## The tool
 
 `bracket.py` is standard-library Python. It is the reason the orchestrator never loses track.
