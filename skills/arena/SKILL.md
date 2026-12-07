@@ -89,7 +89,7 @@ be judged on a different task than the rest.
 - Strategy: {{strategy_name}} - {{strategy_how}}
 
 # Language
-{{language_line}}
+Same language as the task, Hinglish included.
 
 # Do
 Solve the task with that card. Argue the way the card says, not like a generic answer.
@@ -117,7 +117,7 @@ Then reply with exactly one line: WROTE {{out}}
 Read this file in full: {{opponent_path}}
 
 # Language
-{{language_line}}
+Same language as the task, Hinglish included.
 
 # Do
 Attack that solution through your card: what is wrong, which requirement it misses, the exact input
@@ -148,7 +148,7 @@ Read: {{own_path}}
 Read: {{attacks_against_path}}
 
 # Language
-{{language_line}}
+Same language as the task, Hinglish included.
 
 # Do
 Answer every attack: concede what is true, rebut what is wrong with evidence. Then rewrite your
@@ -177,7 +177,7 @@ Then reply with exactly one line: WROTE {{revised_out}}
 - B's attacks on A: {{b.attack.md}}
 
 # Language
-{{language_line}}
+Same language as the task, Hinglish included.
 
 # Do
 Check every attack yourself: fixed, correctly rebutted, or still standing. Score both on the rubric,
@@ -201,21 +201,15 @@ standing line is present.
 The judge is the only role that never sees a card: it scores the work, not the method. Every other
 role carries its card into every phase, which is what stops six answers from turning into one voice.
 
-`{{language_line}}` is filled in by `bracket.py`, not by you: `init` reads the script of the task and
-pins the run to it, so `# Language` reads `Every word of your output goes in Hindi, Devanagari script`
-for a Hindi task. A task in Latin script gets `Hinglish stays Hinglish; do not translate it to
-English`. `--lang "Marathi, Devanagari script"` overrides the detection when it guesses wrong (two
-scripts in one task, Roman Urdu, a code review that must stay English).
+One line, the same in all four briefs: `Same language as the task, Hinglish included.` That is all the
+language handling there is - no detection, no flag, nothing to configure.
 
 ## Language
 
-- The briefs pin the language; you never translate one. Retyping a brief in English is what makes a
-  Hindi run come back in English, which is the bug this exists to prevent.
-- The winner comes back in the task's language. Hand it to the user as it is; do not "helpfully" render
-  it in English, and do not add an English summary unless asked.
-- Only the four verdict tokens stay English: `TOTAL:`, `FATAL:`, `STANDING:`, `WHY:`. Everything after
-  them, including `WHY:`, is in the task's language. `bracket.py` parses those tokens and nothing else.
-- Your own replies follow the user's language, not the task's, when they differ.
+- Hinglish in, Hinglish out. Never translate a brief, a verdict or the winner; the user asked in their
+  language because that is how they read.
+- Only `TOTAL:`, `FATAL:`, `STANDING:` stay English, because `bracket.py` parses them; the judge
+  brief shows them literally, so no other role needs telling.
 
 ## Cost
 
@@ -244,8 +238,7 @@ so the user sees the bill.
 - The state dir is scratch. Keep it out of the user's repo (`--dir` anywhere else) and never let the
   skill write to their source tree.
 - The skill does not fix a vague task: 16 flavours of vague is what you get.
-- Wrong-language output is a brief problem, not a model problem: `status` shows the pinned `lang`. If
-  it guessed wrong, `init --force --lang "..."` and rerun; never translate the answers by hand.
+- Wrong-language output means someone retyped a brief in English. Fix the brief, never hand-translate.
 
 ## Files
 

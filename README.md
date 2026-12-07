@@ -169,11 +169,8 @@ is fixed text, not something retyped per run. The four templates are shown verba
 agent: never edit a brief for a single agent: that competitor would then be judged on a different task
 than the rest.
 
-Language is pinned in the briefs, not left to the model: `init` reads the script of the task (Devanagari
--> Hindi, and so on), stores it in the state file and every brief demands it, attacks, defences and
-`WHY:` included. `--lang "..."` overrides a wrong guess. Only `TOTAL:`, `FATAL:`, `STANDING:` and
-`WHY:` stay English, because `bracket.py` parses them. The winner is never translated afterwards — a
-Hindi task comes back in Hindi.
+Language is one line in every brief, nothing more: `Same language as the task, Hinglish included.`
+Ask in Hinglish, get Hinglish back - attacks, verdict and winner alike.
 
 ## The tool
 
